@@ -1,6 +1,6 @@
 # Rudder2 Enterprises LLC — Unmanic Custom Plugin Suite
 
-Production-tested **Unmanic (v2 / v0.4.1+)** plugins built for automated Sonarr/Radarr suffix tagging, upgrade-loop lockout, unRAID `/mnt/user0/` zero-cache-wear array workflows, and smart conditional surround audio routing.
+Production-tested **Unmanic (v2 / v0.4.1+)** plugins built for automated Sonarr/Radarr suffix tagging, upgrade-loop lockout, automatic Media Management schema renaming, unRAID `/mnt/user0/` zero-cache-wear array workflows, and smart conditional surround audio routing.
 
 ---
 
@@ -8,21 +8,21 @@ Production-tested **Unmanic (v2 / v0.4.1+)** plugins built for automated Sonarr/
 
 ### 1. Sonarr Suffix & Refresh Bridge (`unmanic_sonarr_suffix_bridge`)
 * **Hook:** `on_postprocessor_task_results`
-* **Purpose:** Eliminates infinite download/upgrade loops in **Sonarr (API v3)** after Unmanic compresses incoming `Remux` or `Proper` releases.
+* **Purpose:** Eliminates infinite download/upgrade loops in **Sonarr (API v3)** and automatically renames transcoded episodes to match your configured Sonarr naming convention.
 * **Key Features:**
   * Polls post-processor file copy completion before renaming so partial copies are never touched.
   * Appends a configurable custom suffix (default: ` -Unmanic`) directly to the transcoded episode filename.
   * Cleans deep nested season directories and translates unRAID `/mnt/user0/` direct-array paths to `/mnt/user/` in memory for accurate Sonarr API matching.
-  * Dispatches targeted `RefreshSeries` and `RenameFiles` API v3 commands so Sonarr parses the new HEVC/AC3 MediaInfo and locks the episode via Custom Format scoring (`+10000` / `+12000`).
+  * Dispatches targeted `RefreshSeries` and `RenameFiles` API v3 commands so Sonarr parses the new MediaInfo (`HEVC`, `AC3`, etc.), rebuilds the filename according to your configured Sonarr Media Management naming schema, and locks the episode via Custom Format scoring (`+10000` / `+12000`).
 
 ### 2. Radarr Suffix & Refresh Bridge (`unmanic_radarr_suffix_bridge`)
 * **Hook:** `on_postprocessor_task_results`
-* **Purpose:** Eliminates infinite download/upgrade loops in **Radarr (API v3)** after Unmanic compresses high-bitrate movies.
+* **Purpose:** Eliminates infinite download/upgrade loops in **Radarr (API v3)** and automatically renames transcoded movies to match your configured Radarr naming convention.
 * **Key Features:**
   * Waits for post-processor file copy completion before modifying filenames.
   * Appends a configurable custom suffix (default: ` -Unmanic`) to the transcoded movie file.
   * Translates unRAID `/mnt/user0/` direct-array paths to `/mnt/user/` in memory for Radarr movie lookups.
-  * Dispatches targeted `RefreshMovie` and `RenameFiles` API v3 commands so Radarr updates MediaInfo and locks the movie via Custom Format scoring (`+9000` / `+10000`).
+  * Dispatches targeted `RefreshMovie` and `RenameFiles` API v3 commands so Radarr updates MediaInfo (`HEVC`, `EAC3`, `AC3`, etc.), rebuilds the filename according to your configured Radarr Media Management naming schema, and locks the movie via Custom Format scoring (`+9000` / `+10000`).
 
 ### 3. Smart Lossless-to-7.1 Audio Filter (`unmanic_smart_audio_filter`)
 * **Hook:** `on_worker_process`
