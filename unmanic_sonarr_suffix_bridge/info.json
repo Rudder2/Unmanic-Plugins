@@ -1,0 +1,18 @@
+{
+  "author": "Rudder2 (Rudder2 Enterprises LLC)",
+  "compatibility": [
+    2
+  ],
+  "description": "Appends a custom suffix tag to processed television files, cleans deep season directories, and triggers a targeted single-item API refresh to Sonarr to prevent download loops.",
+  "icon": "tv",
+  "id": "unmanic_sonarr_suffix_bridge",
+  "name": "Sonarr Suffix & Refresh Bridge",
+  "platform": [
+    "all"
+  ],
+  "priorities": {
+    "on_postprocessor_task_results": 0
+  },
+  "tags": "sonarr",
+  "version": "1.0.0"
+}

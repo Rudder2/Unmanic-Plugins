@@ -1,0 +1,18 @@
+{
+  "author": "Rudder2 (Rudder2 Enterprises LLC)",
+  "compatibility": [
+    2
+  ],
+  "description": "Appends a custom suffix tag to processed movie files and triggers a targeted single-item API refresh to Radarr to prevent download loops.",
+  "icon": "movie",
+  "id": "unmanic_radarr_suffix_bridge",
+  "name": "Radarr Suffix & Refresh Bridge",
+  "platform": [
+    "all"
+  ],
+  "priorities": {
+    "on_postprocessor_task_results": 0
+  },
+  "tags": "radarr",
+  "version": "1.0.0"
+}

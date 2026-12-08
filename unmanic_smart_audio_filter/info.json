@@ -1,0 +1,18 @@
+{
+  "author": "Rudder2 (Rudder2 Enterprises LLC)",
+  "compatibility": [
+    2
+  ],
+  "description": "Conditionally passes through EAC3, AC3, and standard DTS surround tracks untouched up to 7.1 channels while converting lossless audio (TrueHD, DTS-HD, PCM, FLAC) to 7.1 EAC3.",
+  "icon": "audiotrack",
+  "id": "unmanic_smart_audio_filter",
+  "name": "Smart Lossless-to-7.1 Audio Filter",
+  "platform": [
+    "all"
+  ],
+  "priorities": {
+    "on_worker_process": 0
+  },
+  "tags": "audio,eac3,ac3,7.1",
+  "version": "1.0.1"
+}
